@@ -12,6 +12,7 @@ ExternalProject_Add(openssl
     PATCH_COMMAND ${EXEC} git am --3way ${CMAKE_CURRENT_SOURCE_DIR}/openssl-*.patch
     CONFIGURE_COMMAND ${EXEC} mkdir -p apps/include
     COMMAND ${EXEC} CONF=1 <SOURCE_DIR>/Configure
+        "CFLAGS='-DOSSL_CORE_NAMES_C'"
         --cross-compile-prefix=${TARGET_ARCH}-
         --prefix=${MINGW_INSTALL_PREFIX}
         --libdir=lib
