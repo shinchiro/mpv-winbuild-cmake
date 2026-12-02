@@ -1,3 +1,8 @@
+if(TARGET_CPU STREQUAL "i686")
+    # SVT-AV1 omits the AVX-512 objects on 32-bit x86.
+    set(svtav1_avx512_option -DENABLE_AVX512=OFF)
+endif()
+
 ExternalProject_Add(svtav1
     GIT_REPOSITORY https://github.com/AOMediaCodec/SVT-AV1.git
     SOURCE_DIR ${SOURCE_LOCATION}
@@ -16,6 +21,7 @@ ExternalProject_Add(svtav1
         -DBUILD_ENC=ON
         -DSVT_AV1_LTO=OFF
         -DBUILD_APPS=OFF
+        ${svtav1_avx512_option}
         -DCMAKE_C_FLAGS='${CMAKE_C_FLAGS} -Dav1_cospi_arr_s32_data=svtav1_av1_cospi_arr_s32_data
                          -Dav1_fwd_txfm2d_16x16_avx512=svtav1_av1_fwd_txfm2d_16x16_avx512
                          -Dav1_fwd_txfm2d_32x32_avx512=svtav1_av1_fwd_txfm2d_32x32_avx512
