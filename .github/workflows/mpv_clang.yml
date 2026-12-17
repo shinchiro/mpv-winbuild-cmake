@@ -1,8 +1,7 @@
 name: mpv clang
 defaults:
   run:
-    shell: bash
-
+    shell: bash**6
 on:
   workflow_dispatch:
     inputs:
